@@ -366,7 +366,7 @@ namespace OurFoodChain {
 
             // Create embed pages.
 
-            IEnumerable<Discord.Messaging.IEmbed> embedPages = EmbedUtilities.CreateEmbedPages(embed, EmbedPaginationOptions.AddPageNumbers | EmbedPaginationOptions.CopyFields);
+            IEnumerable<Discord.Messaging.IEmbed> embedPages = EmbedUtilities.CreateEmbedPages(embed, EmbedPaginationOptions.AddPageNumbers);
             IPaginatedMessage paginatedMessage = new PaginatedMessage(embedPages);
 
             if (speciesZoneList.Count() > 0)

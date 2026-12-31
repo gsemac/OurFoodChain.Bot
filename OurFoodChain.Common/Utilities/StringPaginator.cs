@@ -15,6 +15,7 @@ namespace OurFoodChain.Common.Utilities {
         public const int DefaultMaxPageLength = 2048;
 
         public int MaxPageLength { get; set; } = DefaultMaxPageLength;
+        public int? FirstPageMaxLength { get; set; }
 
         public StringPaginator(string input) :
             this(input, DefaultMaxPageLength) {
@@ -54,12 +55,12 @@ namespace OurFoodChain.Common.Utilities {
                 // Read words until we don't have any more room for them.
 
                 int nextSubstringLength = 0;
-                int maxPageLength = Math.Max(0, MaxPageLength);
+                int maxPageLength = Math.Max(0, pages.Count == 0 ? FirstPageMaxLength ?? MaxPageLength : MaxPageLength);
 
                 if (pages.Count() > 0)
                     maxPageLength -= ellipsis.Length + 1; // leading "... "
 
-                if (inputText.Length - i > MaxPageLength)
+                if (inputText.Length - i > maxPageLength)
                     maxPageLength -= ellipsis.Length + 1; // trailing " ..."
 
                 for (int j = i; j <= inputText.Length; ++j) {

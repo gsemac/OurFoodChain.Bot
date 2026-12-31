@@ -200,7 +200,17 @@ namespace OurFoodChain.Discord.Utilities {
                 if (maxDescriptionLengthPerPage <= 0)
                     throw new Exception("The embed is too long to be paginated.");
 
-                foreach (string pageDescription in new StringPaginator(description, maxDescriptionLengthPerPage)) {
+                StringPaginator paginator = new StringPaginator(description, maxDescriptionLengthPerPage);
+
+                if (!options.HasFlag(EmbedPaginationOptions.CopyFields)) {
+
+                    // Only the first page needs room for the fields.
+                    paginator.FirstPageMaxLength = maxDescriptionLengthPerPage;
+                    paginator.MaxPageLength += embed.Fields.Sum(field => field.Length);
+
+                }
+
+                foreach (string pageDescription in paginator) {
 
                     Messaging.IEmbed page = new Messaging.Embed {
                         Title = embed.Title,

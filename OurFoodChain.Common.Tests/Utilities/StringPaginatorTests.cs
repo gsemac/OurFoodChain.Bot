@@ -25,6 +25,22 @@ namespace OurFoodChain.Common.Tests.Utilities {
             CollectionAssert.AreEqual(new[] { "one two ...", "... three ...", "... four ...", "... five six" }, paginator.ToArray());
 
         }
+        [TestMethod]
+        public void TestUnbrokenWordWithBothEllipses() {
+
+            StringPaginator paginator = new StringPaginator("one 一二三四五六七八九十百 z", 16);
+
+            CollectionAssert.AreEqual(new[] { "one ...", "... 一二三四五六七八 ...", "... 九十百 z" }, paginator.ToArray());
+
+        }
+        [TestMethod]
+        public void TestUnbrokenWordKeepsSurrogatePairTogether() {
+
+            StringPaginator paginator = new StringPaginator("abcde🐦abcd", 10);
+
+            CollectionAssert.AreEqual(new[] { "abcde ...", "... 🐦abcd" }, paginator.ToArray());
+
+        }
 
     }
 

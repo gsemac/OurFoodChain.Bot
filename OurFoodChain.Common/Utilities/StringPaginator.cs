@@ -54,7 +54,6 @@ namespace OurFoodChain.Common.Utilities {
 
                 // Read words until we don't have any more room for them.
 
-                int nextSubstringLength = 0;
                 int maxPageLength = Math.Max(0, pages.Count == 0 ? FirstPageMaxLength ?? MaxPageLength : MaxPageLength);
 
                 if (pages.Count() > 0)
@@ -63,16 +62,20 @@ namespace OurFoodChain.Common.Utilities {
                 if (inputText.Length - i > maxPageLength)
                     maxPageLength -= ellipsis.Length + 1; // trailing " ..."
 
-                for (int j = i; j <= inputText.Length; ++j) {
+                int nextSubstringLength = Math.Min(inputText.Length - i, maxPageLength);
 
-                    if (j == inputText.Length || char.IsWhiteSpace(inputText[j])) {
+                if (nextSubstringLength > 0 && i + nextSubstringLength < inputText.Length) {
 
-                        int len = j - i;
+                    while (nextSubstringLength > 0 && !char.IsWhiteSpace(inputText[i + nextSubstringLength]))
+                        --nextSubstringLength;
 
-                        if (len > maxPageLength)
-                            break;
-                        else
-                            nextSubstringLength = len;
+                    // No word boundary fits. Split the word without cutting a surrogate pair.
+                    if (nextSubstringLength == 0) {
+
+                        nextSubstringLength = maxPageLength;
+
+                        if (char.IsHighSurrogate(inputText[i + nextSubstringLength - 1]))
+                            --nextSubstringLength;
 
                     }
 
@@ -98,7 +101,7 @@ namespace OurFoodChain.Common.Utilities {
 
                 }
                 else
-                    // Really long string without whitespace, or end of string?
+                    // No room for text after reserving space for the ellipses.
                     break;
 
             }
